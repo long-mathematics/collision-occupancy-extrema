@@ -1,0 +1,539 @@
+{
+  "seed": 20261126,
+  "sampled_populations": 200,
+  "inequality_checks": 18480,
+  "largest_proved_bound_violation_roundoff": 2.7755575615628914e-15,
+  "open_case": [
+    5,
+    8,
+    4
+  ],
+  "optimization_runs": 64,
+  "accepted_runs": 64,
+  "largest_open_case_excess": 0.0,
+  "largest_excess_population": {
+    "c": 0.205,
+    "p": [
+      0.26324555320336746,
+      0.18418861169915815,
+      0.18418861169915815,
+      0.18418861169915815,
+      0.18418861169915815
+    ]
+  },
+  "runs": [
+    {
+      "c": 0.205,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.7755575615628914e-17,
+      "excess_above_candidate_maximum": 0.0,
+      "iterations": 1
+    },
+    {
+      "c": 0.205,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -0.0010894342529288448,
+      "iterations": 1
+    },
+    {
+      "c": 0.205,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.7755575615628914e-17,
+      "excess_above_candidate_maximum": -0.001857733233215475,
+      "iterations": 1
+    },
+    {
+      "c": 0.205,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 7.494005416219807e-16,
+      "excess_above_candidate_maximum": -2.4424906541753444e-15,
+      "iterations": 21
+    },
+    {
+      "c": 0.205,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.5323853297388723e-13,
+      "excess_above_candidate_maximum": -4.480860127387132e-13,
+      "iterations": 17
+    },
+    {
+      "c": 0.205,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.2010171463193728e-14,
+      "excess_above_candidate_maximum": -6.38378239159465e-14,
+      "iterations": 22
+    },
+    {
+      "c": 0.205,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.1185496973098452e-14,
+      "excess_above_candidate_maximum": -3.341771304121721e-14,
+      "iterations": 17
+    },
+    {
+      "c": 0.205,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 7.41073868937292e-15,
+      "excess_above_candidate_maximum": -2.2315482794965646e-14,
+      "iterations": 26
+    },
+    {
+      "c": 0.22,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.220446049250313e-16,
+      "excess_above_candidate_maximum": 0.0,
+      "iterations": 1
+    },
+    {
+      "c": 0.22,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.7755575615628914e-17,
+      "excess_above_candidate_maximum": -0.009591603008280325,
+      "iterations": 1
+    },
+    {
+      "c": 0.22,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -0.01732759390544003,
+      "iterations": 1
+    },
+    {
+      "c": 0.22,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.7478019859472624e-14,
+      "excess_above_candidate_maximum": -7.283063041541027e-14,
+      "iterations": 12
+    },
+    {
+      "c": 0.22,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.095545958979983e-14,
+      "excess_above_candidate_maximum": -5.684341886080802e-14,
+      "iterations": 12
+    },
+    {
+      "c": 0.22,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.7755575615628914e-17,
+      "excess_above_candidate_maximum": -2.220446049250313e-16,
+      "iterations": 15
+    },
+    {
+      "c": 0.22,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.220446049250313e-16,
+      "excess_above_candidate_maximum": -1.1102230246251565e-16,
+      "iterations": 21
+    },
+    {
+      "c": 0.22,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 3.3306690738754696e-16,
+      "excess_above_candidate_maximum": -1.1102230246251565e-15,
+      "iterations": 13
+    },
+    {
+      "c": 0.25,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -0.09026640000000052,
+      "iterations": 1
+    },
+    {
+      "c": 0.25,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -0.09026640000000052,
+      "iterations": 1
+    },
+    {
+      "c": 0.25,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -0.09026640000000052,
+      "iterations": 1
+    },
+    {
+      "c": 0.25,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.1657341758564144e-15,
+      "excess_above_candidate_maximum": -2.7755575615628914e-15,
+      "iterations": 14
+    },
+    {
+      "c": 0.25,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 6.100675520315235e-14,
+      "excess_above_candidate_maximum": -1.4843681839238343e-13,
+      "iterations": 18
+    },
+    {
+      "c": 0.25,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 8.326672684688674e-15,
+      "excess_above_candidate_maximum": -2.142730437526552e-14,
+      "iterations": 11
+    },
+    {
+      "c": 0.25,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.892130979148533e-14,
+      "excess_above_candidate_maximum": -7.072120666862247e-14,
+      "iterations": 13
+    },
+    {
+      "c": 0.25,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.1102230246251565e-16,
+      "excess_above_candidate_maximum": -7.771561172376096e-16,
+      "iterations": 14
+    },
+    {
+      "c": 0.3,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.1102230246251565e-16,
+      "excess_above_candidate_maximum": -5.551115123125783e-16,
+      "iterations": 10
+    },
+    {
+      "c": 0.3,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 6.661338147750939e-16,
+      "excess_above_candidate_maximum": -1.3322676295501878e-15,
+      "iterations": 33
+    },
+    {
+      "c": 0.3,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.1102230246251565e-16,
+      "excess_above_candidate_maximum": -0.29973778748432284,
+      "iterations": 1
+    },
+    {
+      "c": 0.3,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.7755575615628914e-16,
+      "excess_above_candidate_maximum": -9.992007221626409e-16,
+      "iterations": 14
+    },
+    {
+      "c": 0.3,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.0547118733938987e-15,
+      "excess_above_candidate_maximum": -3.3306690738754696e-15,
+      "iterations": 19
+    },
+    {
+      "c": 0.3,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 7.216449660063518e-16,
+      "excess_above_candidate_maximum": -2.6645352591003757e-15,
+      "iterations": 17
+    },
+    {
+      "c": 0.3,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.1102230246251565e-16,
+      "excess_above_candidate_maximum": -3.3306690738754696e-16,
+      "iterations": 13
+    },
+    {
+      "c": 0.3,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.0039525594484076e-14,
+      "excess_above_candidate_maximum": -4.551914400963142e-14,
+      "iterations": 12
+    },
+    {
+      "c": 0.38,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.559863349598345e-14,
+      "excess_above_candidate_maximum": -1.0758061108617767e-13,
+      "iterations": 11
+    },
+    {
+      "c": 0.38,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.7430501486614958e-14,
+      "excess_above_candidate_maximum": -3.275157922644212e-14,
+      "iterations": 38
+    },
+    {
+      "c": 0.38,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.1102230246251565e-16,
+      "excess_above_candidate_maximum": -8.881784197001252e-16,
+      "iterations": 12
+    },
+    {
+      "c": 0.38,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.220446049250313e-16,
+      "excess_above_candidate_maximum": -5.551115123125783e-17,
+      "iterations": 14
+    },
+    {
+      "c": 0.38,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.570410468332284e-13,
+      "excess_above_candidate_maximum": -2.906008766956347e-13,
+      "iterations": 11
+    },
+    {
+      "c": 0.38,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.5543122344752192e-15,
+      "excess_above_candidate_maximum": -2.942091015256665e-15,
+      "iterations": 11
+    },
+    {
+      "c": 0.38,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 7.216449660063518e-16,
+      "excess_above_candidate_maximum": -1.2212453270876722e-15,
+      "iterations": 10
+    },
+    {
+      "c": 0.38,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 6.011857678345223e-14,
+      "excess_above_candidate_maximum": -1.1013412404281553e-13,
+      "iterations": 10
+    },
+    {
+      "c": 0.5,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -0.2496287165722915,
+      "iterations": 1
+    },
+    {
+      "c": 0.5,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.1260770921571748e-13,
+      "excess_above_candidate_maximum": -2.852995617530496e-13,
+      "iterations": 11
+    },
+    {
+      "c": 0.5,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -0.2496287165722915,
+      "iterations": 1
+    },
+    {
+      "c": 0.5,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 7.283063041541027e-14,
+      "excess_above_candidate_maximum": -9.803269307440132e-14,
+      "iterations": 10
+    },
+    {
+      "c": 0.5,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.2656542480726785e-14,
+      "excess_above_candidate_maximum": -1.7014167852380524e-14,
+      "iterations": 9
+    },
+    {
+      "c": 0.5,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 8.881784197001252e-16,
+      "excess_above_candidate_maximum": -1.2490009027033011e-15,
+      "iterations": 10
+    },
+    {
+      "c": 0.5,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.2045919817182948e-13,
+      "excess_above_candidate_maximum": -1.680877659282487e-13,
+      "iterations": 12
+    },
+    {
+      "c": 0.5,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 3.1041835768519377e-13,
+      "excess_above_candidate_maximum": -4.27158308724529e-13,
+      "iterations": 10
+    },
+    {
+      "c": 0.7,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -0.060779087773421024,
+      "iterations": 1
+    },
+    {
+      "c": 0.7,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.220446049250313e-16,
+      "excess_above_candidate_maximum": -1.1796119636642288e-16,
+      "iterations": 8
+    },
+    {
+      "c": 0.7,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.2989609388114332e-14,
+      "excess_above_candidate_maximum": -2.1871393585115584e-14,
+      "iterations": 9
+    },
+    {
+      "c": 0.7,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.0291767438275201e-13,
+      "excess_above_candidate_maximum": -6.099287741534454e-14,
+      "iterations": 12
+    },
+    {
+      "c": 0.7,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.512434704726729e-13,
+      "excess_above_candidate_maximum": -1.4632739464559563e-13,
+      "iterations": 12
+    },
+    {
+      "c": 0.7,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.6767477123712524e-13,
+      "excess_above_candidate_maximum": -1.628072676673753e-13,
+      "iterations": 12
+    },
+    {
+      "c": 0.7,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 6.017408793468348e-14,
+      "excess_above_candidate_maximum": -3.4507119384130647e-14,
+      "iterations": 11
+    },
+    {
+      "c": 0.7,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.4099832412739488e-13,
+      "excess_above_candidate_maximum": -8.353734370913912e-14,
+      "iterations": 12
+    },
+    {
+      "c": 0.9,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 1.1102230246251565e-16,
+      "excess_above_candidate_maximum": -0.0025014315091399643,
+      "iterations": 1
+    },
+    {
+      "c": 0.9,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 0.0,
+      "excess_above_candidate_maximum": -5.5077470362263625e-17,
+      "iterations": 5
+    },
+    {
+      "c": 0.9,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 5.201394870368858e-13,
+      "excess_above_candidate_maximum": -3.868173142906883e-14,
+      "iterations": 7
+    },
+    {
+      "c": 0.9,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 2.220446049250313e-16,
+      "excess_above_candidate_maximum": -4.423544863740858e-17,
+      "iterations": 10
+    },
+    {
+      "c": 0.9,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 6.772360450213455e-15,
+      "excess_above_candidate_maximum": -7.559057546568937e-16,
+      "iterations": 9
+    },
+    {
+      "c": 0.9,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 3.228528555609955e-13,
+      "excess_above_candidate_maximum": -2.3918367286768216e-14,
+      "iterations": 10
+    },
+    {
+      "c": 0.9,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 4.660716257376407e-13,
+      "excess_above_candidate_maximum": -4.0599468231761193e-14,
+      "iterations": 11
+    },
+    {
+      "c": 0.9,
+      "success": true,
+      "accepted": true,
+      "constraint_residual": 5.971889649458717e-13,
+      "excess_above_candidate_maximum": -4.7199223696114956e-14,
+      "iterations": 11
+    }
+  ],
+  "scope": "Floating-point non-exhaustive search. The general fixed-sample maximum remains open."
+}

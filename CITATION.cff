@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying research manuscripts when using these results."
+title: "Collision-constrained occupancy extrema"
+authors:
+  - family-names: "Long"
+    given-names: "Christopher D."
+version: "2026.11.26"
+date-released: "2026-11-26"
+abstract: >-
+  Research drafts, exact certificates, and reproducible internal audits for
+  two-level extremizers of Poissonized occupancy tails and fixed-sample
+  increasing-reward minima under a collision constraint. The general
+  fixed-sample maximum remains open.
+keywords:
+  - occupancy
+  - coupon collector
+  - collision probability
+  - extremal probability
+  - symmetric polynomials
+preferred-citation:
+  type: unpublished
+  title: "Collision-constrained occupancy extrema: Poissonized tails and fixed-sample minima"
+  authors:
+    - family-names: "Long"
+      given-names: "Christopher D."
+  year: 2026
+  month: 11
+  date-published: "2026-11-26"

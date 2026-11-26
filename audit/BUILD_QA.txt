@@ -1,0 +1,8 @@
+Build and visual QA, 2026-11-26
+
+make papers completed successfully with two pdflatex passes per manuscript.
+No undefined-reference, overfull-box, underfull-box, or other LaTeX warning remained.
+Poissonized manuscript: 11 pages. Fixed-sample manuscript: 9 pages.
+All 20 pages rendered to PNG and inspected in contact sheets.
+No clipped equations, overlapping text, missing glyphs, or broken coefficient tables observed.
+Source build output remains in the ignored build/ directory.

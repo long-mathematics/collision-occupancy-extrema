@@ -1,0 +1,594 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,mathtools,microtype,booktabs,array,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Triple-product concavity and two-level minima for fixed-sample occupancy tails},pdfsubject={Fixed-sample research: full minimum theorem, partial maximum theorem, exact certificates}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Fixed-sample occupancy extremizers}
+\fancyhead[R]{\small Research note}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\newcommand{\MM}{\mathcal M}\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\diag}{diag}
+\title{Triple-product concavity and two-level minima\\for fixed-sample occupancy tails}
+\author{Christopher D. Long}
+\date{November 26, 2026\\\small Research draft; internal analytic and computational audit}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K_m$ be the number of distinct types in $m$ independent draws from a
+probability vector $p$. With $\sum p_i=1$ and $\sum p_i^2=c$ fixed, every
+individual tail $\PP_p(K_m\ge k)$ has a global minimum attained by a vector
+with at most two distinct positive coordinate values. The same assertion
+holds for every nondecreasing reward $\EE_p\phi(K_m)$. The key identity is
+concavity in the product of three varying coordinates when their sum and
+sum of squares are held fixed. For individual tails this dependence is
+affine when $m\le k+3$, proving the maximum assertion in that range as well.
+We also prove the maximum assertion for completion tails and for $k=2$ at
+all sample sizes. An explicit positive-coefficient certificate for the
+third-discovery tail extends its maximum theorem through $m=8$; consequently
+all thresholds are resolved through seven draws. The general maximum is
+not proved here. The first remaining sample-size/threshold combination is
+$m=8$, $k=4$, with $N\ge5$. Analytic arguments, exact certificates, and
+exploratory numerical evidence are distinguished throughout.
+\end{abstract}
+
+\section{Problem and established results}
+Let $X_1,\ldots,X_m$ be independent draws from $p=(p_1,\ldots,p_N)$, and set
+\[
+ K_m=\#\{X_1,\ldots,X_m\},\qquad
+ F_{m,k}(p)=\PP_p(K_m\ge k),
+\]
+\[
+ \MM_{N,c}=\{p\in[0,\infty)^N:\ \sum_i p_i=1,\quad\sum_i p_i^2=c\},
+ \qquad 1/N\le c\le1.
+\]
+Zeros are allowed; a \emph{level} is a distinct positive probability.
+The problem is whether both extrema of $F_{m,k}$ on $\MM_{N,c}$ admit
+two-level representatives. This is a fixed-number-of-draws question, not
+the independent-clock question settled in the companion Poissonized draft.
+
+\begin{theorem}[Fixed-sample minimum theorem]\label{thm:min}
+For every $N\ge1$, integer $m\ge0$, $c\in[1/N,1]$, and nondecreasing
+$\phi:\{0,\ldots,N\}\to\mathbb R$, the minimum of
+$\EE_p\phi(K_m)$ on $\MM_{N,c}$ is attained by a probability vector with
+at most two positive levels. In particular, this holds for every individual
+upper tail $F_{m,k}$.
+\end{theorem}
+
+\begin{theorem}[Maximum regimes proved here]\label{thm:max}
+The maximum of $F_{m,k}$ on $\MM_{N,c}$ admits a two-level representative
+in each of the following cases:
+\begin{enumerate}[nosep]
+\item $m\le k+3$;
+\item $k=1$, $k=2$, or $k=N$, for arbitrary $m$;
+\item $k=3$ and $m\le8$.
+\end{enumerate}
+Consequently, the full two-level assertion holds for every threshold and
+population bound when $m\le7$, and for every sample size when $N\le3$.
+\end{theorem}
+The $k=1$ and $m<k$ cases are constant objectives. When $m=0$, all tails
+with $k\ge1$ are zero. The finite set of feasible two-level candidates is
+nonempty, including at these endpoints; see Section~\ref{sec:finite}.
+
+\section{Conditioning on three coordinates}
+Fix all coordinates except three distinct positive values $x<y<z$.
+Put
+\[
+ s=x+y+z,\qquad b=xy+xz+yz,\qquad \eta=xyz.
+\]
+Preserving $s$ and $b$ is equivalent to preserving the first two power
+sums of the triple. The coordinates are the roots of
+\begin{equation}\label{eq:cubic}
+ q_\eta(u)=u^3-su^2+bu-\eta.
+\end{equation}
+At three distinct positive roots, both positive and negative sufficiently
+small changes of $\eta$ give three distinct positive roots. Thus $\eta$
+is a genuine local coordinate on the fixed-moment curve, up to permutation.
+
+Let $w$ denote the outside probabilities. Define their unnormalized word
+weights
+\[
+ Q_{\ell,j}(w)=
+ \sum_{\substack{(i_1,\ldots,i_\ell)\text{ outside}\\
+                  \#\{i_1,\ldots,i_\ell\}=j}}
+ w_{i_1}\cdots w_{i_\ell}.
+\]
+We set $Q_{0,0}=1$, and $Q_{\ell,j}=0$ if the indices are impossible.
+These quantities are nonnegative. No division by the total outside mass
+is needed, so the definition also covers an empty outside population.
+For $k\ge3$, define
+\begin{equation}\label{eq:alphabeta}
+ \alpha_j=\binom mj Q_{m-j,k-3},\qquad
+ \beta_j=\binom mj Q_{m-j,k-2}\qquad(0\le j\le m).
+\end{equation}
+
+\begin{lemma}[Three-coordinate restriction]\label{lem:restriction}
+On the triple's fixed-sum hyperplane, $F_{m,k}$ differs by a constant from
+\begin{equation}\label{eq:separable}
+ \sum_{u\in\{x,y,z\}}f(u),\qquad
+ f(u)=\sum_{j=0}^m\bigl((\alpha_j-\beta_j)u^j-\alpha_j(s-u)^j\bigr).
+\end{equation}
+The coefficients in this representation remain fixed while $\eta$ varies.
+\end{lemma}
+\begin{proof}
+Condition on the number $j$ of draws falling in the triple and on the
+outside distinct count. For $j\ge1$, the unnormalized weights for at least
+two or all three types in the triple are respectively
+\[
+ s^j-\sum u^j,\qquad
+ s^j-\sum(s-u)^j+\sum u^j.
+\]
+The outside counts $k-2$ and $k-3$ give precisely the coefficients in
+\eqref{eq:alphabeta}. If the outside count is $k-1$, only one discovery in
+the triple is needed and its weight is constant on the fixed-sum plane.
+Larger outside counts also give constants; smaller ones give zero.
+At $j=0$ all discrepancies from these displayed formulas are constants.
+This proves \eqref{eq:separable}.
+\end{proof}
+
+\section{An exact product-curvature identity}
+For a list $V=(v_1,\ldots,v_q)$, let $h_d(V)$ be the complete homogeneous
+polynomial of degree $d$:
+\[
+ \prod_{i=1}^q(1-v_i t)^{-1}=\sum_{d\ge0}h_d(V)t^d,
+ \qquad h_0=1,
+\]
+with $h_d=0$ for $d<0$. Let
+\[
+ U=(x,x,y,y,z,z),\qquad
+ V=(s-x,s-x,s-y,s-y,s-z,s-z).
+\]
+
+\begin{lemma}[Power-sum curvature]\label{lem:power}
+Holding $s,b$ fixed and varying $\eta$ in \eqref{eq:cubic},
+\begin{equation}\label{eq:powercurvature}
+ \frac{\dd^2}{\dd\eta^2}(x^j+y^j+z^j)=
+ \begin{cases}j h_{j-6}(U),&j\ge6,\\0,&0\le j\le5.\end{cases}
+\end{equation}
+The analogous formula for $\sum(s-u)^j$ is $j h_{j-6}(V)$ for $j\ge6$,
+and zero below degree six.
+\end{lemma}
+\begin{proof}
+As a formal power-series identity,
+\[
+ \sum_{j\ge1}\frac{x^j+y^j+z^j}{j}t^j
+ =-\log(1-st+bt^2-\eta t^3).
+\]
+Differentiating twice with respect to $\eta$ gives
+\[
+ \frac{t^6}{(1-st+bt^2-\eta t^3)^2}
+ =t^6\prod_{u\in\{x,y,z\}}(1-ut)^{-2}.
+\]
+Coefficient extraction proves \eqref{eq:powercurvature}.
+The complementary triple $(s-x,s-y,s-z)$ has elementary sums
+$2s$, $s^2+b$, and $sb-\eta$. Its first two elementary sums are fixed and
+its product has derivative $-1$, whose square is one. The same calculation
+therefore gives the second assertion.
+\end{proof}
+
+\begin{theorem}[Triple-product concavity]\label{thm:concavity}
+For fixed outside probabilities and fixed $s,b$, every tail $F_{m,k}$ is
+concave as a function of the triple product $\eta$. For $k\ge3$, the exact
+identity is
+\begin{equation}\label{eq:maincurvature}
+ \boxed{\quad
+ \frac{\dd^2F_{m,k}}{\dd\eta^2}
+ =-\sum_{j=6}^m j\left[
+     \beta_j h_{j-6}(U)
+     +\alpha_j\bigl(h_{j-6}(V)-h_{j-6}(U)\bigr)
+                    \right]\le0.\quad}
+\end{equation}
+If the active support size is $n\ge k\ge3$, the inequality is strict when
+$m\ge k+4$. If $m\le k+3$, the dependence on $\eta$ is affine.
+\end{theorem}
+\begin{proof}
+Lemmas~\ref{lem:restriction} and~\ref{lem:power} give the equality.
+The sorted versions of the two lists are
+\[
+ U=(x,x,y,y,z,z),\qquad
+ V=(x+y,x+y,x+z,x+z,y+z,y+z).
+\]
+Each entry of $V$ is strictly larger than the corresponding entry of $U$.
+Since $h_d$ has nonnegative coefficients,
+\[
+ h_0(V)=h_0(U)=1,\qquad h_d(V)>h_d(U)>0\quad(d\ge1).
+\]
+All coefficients $\alpha_j,\beta_j$ are nonnegative, proving concavity.
+
+For strictness choose $j_*=m-k+3\ge7$. There are at least $k-3$ outside
+types, all positive, and
+\[
+ Q_{k-3,k-3}=(k-3)!e_{k-3}(w)>0
+\]
+(with the usual $e_0=1$). Thus $\alpha_{j_*}>0$, giving a strictly negative
+summand.
+
+For $m\le k+3$, nonzero $\alpha_j$ require $j\le m-k+3\le6$, and nonzero
+$\beta_j$ require $j\le m-k+2\le5$. The only possible contribution in
+\eqref{eq:maincurvature} is therefore the $j=6$ term with $\alpha_6$, and
+its bracket is zero. The dependence is affine.
+
+For $k=2$ and $m\ge1$,
+$F_{m,2}=1-\sum_i p_i^m$, so its second derivative is
+$-m h_{m-6}(U)$ if $m\ge6$, and zero otherwise. The $k=1$ objective is
+constant, as are the cases $m=0$ and $k>\min(m,N)$.
+\end{proof}
+
+\begin{remark}[Relation to constrained Hessians]
+At a constrained stationary point with three distinct chosen coordinates,
+$v=(z-y,x-z,y-x)$ is tangent to both moments. Its product derivative is
+$\eta'=\Delta$, where $\Delta=(y-x)(z-x)(z-y)>0$. At stationarity the
+second variation is therefore
+\[
+ v^{\mathsf T}\nabla^2\mathscr L\,v
+ =\Delta^2\frac{\dd^2F_{m,k}}{\dd\eta^2},
+\]
+using the first- and second-moment Lagrangian. Thus the strict regime gives
+a negative constrained direction. The global minimum argument below does
+not require strictness or a stationarity assumption.
+\end{remark}
+
+\section{The full minimum theorem and the affine maximum theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+The feasible set is compact and nonempty. Among all global minimizers,
+choose $p$ maximizing the auxiliary statistic $S_3(p)=\sum_i p_i^3$.
+Suppose $p$ has three distinct positive coordinates. Vary their product
+from $\eta$ to $\eta\pm\varepsilon$, keeping their first two elementary
+sums fixed and leaving all other coordinates unchanged.
+
+Every nondecreasing reward is a nonnegative linear combination of tails,
+plus a constant:
+\[
+ \EE_p\phi(K_m)=\phi(0)+
+ \sum_{k=1}^N\bigl(\phi(k)-\phi(k-1)\bigr)F_{m,k}(p).
+\]
+It is therefore concave in $\eta$ by Theorem~\ref{thm:concavity}.
+Both nearby values are at least the global minimum, while concavity says
+that their average is at most the value at $\eta$. Hence both nearby values
+are also global minima. But
+\[
+ x^3+y^3+z^3=s^3-3sb+3\eta,
+\]
+so the $+\varepsilon$ choice strictly increases $S_3$, a contradiction.
+Thus the chosen minimizer has at most two positive levels.
+\end{proof}
+
+\begin{proof}[Maximum when $m\le k+3$]
+Choose a global maximizer maximizing $S_3$ among all maximizers. If three
+positive levels occur, the same feasible variation is available. For
+$k\ge3$, the tail is affine in $\eta$. An affine function cannot have an
+interior maximum unless it is constant. Increasing $\eta$ then preserves
+the objective and increases $S_3$, again a contradiction. The constant
+cases and $k\le2$ are addressed separately below.
+\end{proof}
+
+\begin{remark}[What these conclusions do not say]
+They assert existence of two-level representatives, not that every
+minimizer is two-level. For example a population with fewer than $k$
+positive types has zero tail, and it may have many distinct positive
+levels. Also, concavity in $\eta$ allows an interior maximum. The minimum
+proof cannot simply be reversed to prove the general maximum conjecture.
+\end{remark}
+
+\begin{corollary}[A stochastic-mixture consequence]
+Fix $N,m,c$. For each feasible $p$, there is a probability mixture of
+feasible two-level populations whose discovery count is stochastically
+no larger than $K_m(p)$.
+\end{corollary}
+\begin{proof}
+Let $\mathcal T$ be the finite set of tail vectors of two-level candidates.
+Theorem~\ref{thm:min} says that for every nonnegative vector $a$, the tail
+vector $v(p)$ satisfies $a\cdot v(p)\ge\min_{v\in\mathcal T}a\cdot v$.
+The separating-hyperplane characterization of the closed convex set
+$\operatorname{conv}(\mathcal T)+[0,\infty)^N$ implies membership in that
+set. Hence $v(p)$ dominates coordinatewise some convex combination of the
+candidate tail vectors, which is the asserted stochastic order.
+\end{proof}
+
+\section{Completion and the second-discovery tail}
+For $k=2$, $F_{m,2}=1-\sum_i p_i^m$. When $m\ge3$, its scalar marginal
+$-m x^{m-1}$ is strictly concave on $(0,\infty)$, and therefore cannot
+agree with an affine function at three distinct positive points.
+The fixed-moment multiplier equations exclude three levels at any
+regular local extremum on an active face. For $m=2$ the objective is
+$1-c$, and for $m<2$ it is zero. This proves the maximum result for $k=2$.
+
+For completion on an active support of size $n$, condition on a chosen
+triple and require that all $n-3$ outside types have appeared. The resulting
+fixed-sum representation is a constant plus $\sum f(u)$, where
+\[
+ f(u)=\sum_{j=3}^m a_j\{u^j-(s-u)^j\},\qquad
+ a_j=\binom mj Q_{m-j,n-3}\ge0.
+\]
+Terms with $j<3$ contribute only constants on the fixed-sum plane.
+If $m\ge n$, at least one $a_j$ with $j\ge3$ is positive, and
+\[
+ f'''(u)=\sum_{j=3}^m a_jj(j-1)(j-2)
+        \{u^{j-3}+(s-u)^{j-3}\}>0\qquad(0<u<s).
+\]
+Thus $f'$ is strictly convex and cannot agree with an affine function at
+three distinct positive coordinates. Completion therefore has no regular
+stationary point with three distinct positive levels.
+
+For the event $K_m\ge N$, a nontrivial global maximum has full positive
+support: if $c<1$ and $m\ge N$, the full-support one-large/rest-equal vector
+has a positive completion probability. All other endpoint cases are
+constant or singleton cases. This proves the completion part of
+Theorem~\ref{thm:max}.
+
+\section{Third-discovery maxima: an exact scalar reduction}
+On an active support of size $n\ge3$, the fixed-sample third tail is
+\begin{equation}\label{eq:F3}
+ F_{m,3}=1+(n-2)\sum_i p_i^m-\sum_{i<j}(p_i+p_j)^m.
+\end{equation}
+We use this representation on the probability simplex.
+
+\begin{lemma}[Three stationary levels at most]
+For $m\ge4$, every regular stationary point of $F_{m,3}$ on a positive
+support face has at most three positive levels. If there are three,
+$x<y<z$, a repeated smallest or largest level gives a strictly positive
+constrained splitting direction.
+\end{lemma}
+\begin{proof}
+Freeze the coordinates in the coefficients and define
+\[
+ H(u)=m\left[(n-2+2^{m-1})u^{m-1}
+                  -\sum_j(u+p_j)^{m-1}\right]-\lambda-\nu u.
+\]
+The multiplier equations say $H(p_i)=0$. Up to a positive factor,
+\[
+ H''(u)=(2^{m-1}-2)u^{m-3}
+       -\sum_{j=1}^{m-3}\binom{m-3}{j}S_j u^{m-3-j},
+ \qquad S_j=\sum_i p_i^j>0.
+\]
+There is exactly one positive root, by the single sign change and the
+opposite signs at zero and infinity. Repeated Rolle's theorem bounds the
+positive roots of $H$, counted with multiplicity, by three.
+If there are three, they are simple, and the positive leading coefficient
+implies $H'(x)>0$, $H'(y)<0$, $H'(z)>0$.
+
+The Lagrangian Hessian is
+\[
+ \diag(H'(p_i))-m(m-1)\bigl[(p_i+p_j)^{m-2}\bigr]_{ij}.
+\]
+For a splitting direction at two equal coordinates, the bracketed matrix
+annihilates that direction. The curvature is $2H'(d)>0$ at either outer
+level $d=x$ or $d=z$.
+\end{proof}
+
+Thus a possible three-level local maximum must have the form
+\[
+ (x,\underbrace{y,\ldots,y}_{r},z),\qquad 0<x<y<z,\quad r=n-2.
+\]
+Put $u=z-y$, $v=y-x$. On its moment curve,
+\[
+ (r+1)(u^2+v^2)+2uv=nc-1,
+ \qquad y=\frac{1+v-u}{n}.
+\]
+Using $u$ as a parameter and $B_0=u+(r+1)v$, direct differentiation gives
+\[
+ x'=\frac{ru}{B_0}>0,\qquad y'=-\frac{u+v}{B_0}<0,
+ \qquad z'=\frac{rv}{B_0}>0.
+\]
+Consequently $a=x/y$ and $b=z/y$ both strictly increase; $0<a<1<b$.
+For $d=m-3\ge1$, define
+\[
+ A=h_d(a,1,b),\quad B=h_d(a+1,a+b,b+1),\quad C=h_d(a+1,2,b+1),
+\]
+\begin{equation}\label{eq:R}
+ \boxed{\qquad R_d(a,b)=\frac{B+C}{C-A}.\qquad}
+\end{equation}
+The denominator is positive, since the arguments of $C$ are the arguments
+of $A$ each increased by one.
+
+\begin{proposition}[The remaining third-tail sign]\label{prop:residual}
+Along the moment curve,
+\begin{equation}\label{eq:residual}
+ \frac{\dd F_{m,3}}{\dd u}
+ =\frac{rm\Delta}{B_0}\,y^d(C-A)(R_d(a,b)-r),
+ \qquad \Delta=uv(u+v)>0.
+\end{equation}
+If $\partial_aR_d>0$ and $\partial_bR_d>0$ on $0<a<1<b$, every stationary
+point on this stratum has positive constrained curvature, and therefore
+all third-tail maxima have two-level representatives for this $m=d+3$.
+\end{proposition}
+\begin{proof}
+For one coordinate from each level, the restricted scalar kernel is
+\[
+ f(q)=rq^m-(x+y+z-q)^m-(r-1)(q+y)^m.
+\]
+Its marginal second divided difference at $x,y,z$ is
+\[
+ f'[x,y,z]=my^d\{rA+B-(r-1)C\}
+         =my^d(C-A)(R_d-r).
+\]
+The directional derivative along $(u,-u-v,v)$ is
+$\Delta f'[x,y,z]$. Combining all $r$ identical middle partial derivatives
+in the full moment-curve derivative gives the additional factor $r/B_0$,
+proving \eqref{eq:residual}. At stationarity $R_d=r$, and the derivative
+of this residual is positive under the stated partial-derivative signs,
+since $a',b'>0$. All other factors are positive.
+\end{proof}
+
+For $1\le d\le5$, those two partial-derivative signs have exact
+positive-coefficient certificates. Write $P_d=B+C$ and $Q_d=C-A$.
+The polynomial
+\[
+ W_d=(\partial_aP_d)Q_d-P_d(\partial_aQ_d)
+\]
+has only nonnegative coefficients and a positive constant for these five
+values of $d$. Symmetry gives the other derivative. The exact checks are
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+$d$&Nonzero terms in $W_d$&Constant coefficient\\\midrule
+1&1&9\\2&6&44\\3&15&175\\4&28&594\\5&44&1813\\\bottomrule
+\end{tabular}
+\end{center}
+The two certificates beyond the affine regime, $W_4$ and $W_5$, are printed
+in Appendix~\ref{app:cert}. This proves the third-tail maximum theorem
+through $m=8$. Together with the affine regime, all thresholds are now
+proved through $m=7$. For arbitrary $d$, endpoint monotonicity of
+\eqref{eq:R} remains a specific sufficient condition, not a theorem
+claimed in this note.
+
+\section{Exact candidate enumeration and a general degree bound}\label{sec:finite}
+Choose an active support bound $s\le N$ and $h$ large coordinates, with
+$\ell=s-h$. For $1\le h<s$, the two positive values must be
+\begin{equation}\label{eq:candidates}
+ a_{s,h}=\frac1s+\sqrt{\frac{\ell}{hs}(c-1/s)},\qquad
+ b_{s,h}=\frac1s-\sqrt{\frac{h}{\ell s}(c-1/s)}.
+\end{equation}
+Retain $1/s\le c\le1/h$ and append $N-s$ zeros. The upper endpoint can
+make $b=0$; uniform and singleton cases are included separately.
+Thus Theorem~\ref{thm:min} gives an exact finite minimum over this family,
+and Theorem~\ref{thm:max} gives the same finite maximum in its proved ranges.
+Unlike in the Poissonized model, the two group occupancy counts are not
+independent binomials.
+
+For evaluation one may use the positive recurrence for the probability
+$D_j(u,v)$ of $u$ discovered large-probability types and $v$ discovered
+small-probability types after $j$ draws:
+\begin{align*}
+ D_{j+1}(u,v)={}&(ua+vb)D_j(u,v)\\
+ &+(h-u+1)aD_j(u-1,v)+(\ell-v+1)bD_j(u,v-1),
+\end{align*}
+with $D_0(0,0)=1$ and out-of-range terms zero. Summing over $u+v\ge k$
+gives the fixed-sample tail without cancellation.
+
+\begin{proposition}[A finite-degree fallback]
+Every symmetric polynomial objective of degree at most $m$ has both
+extrema on $\MM_{N,c}$ represented by vectors with at most
+$D=\max\{2,\lfloor m/2\rfloor\}$ positive levels.
+\end{proposition}
+\begin{proof}
+Express the objective as a polynomial in elementary symmetric functions,
+with weighted degree at most $m$. It is affine in the variables
+$e_{D+1},e_{D+2},\ldots$ when $e_1,\ldots,e_D$ are fixed, because two
+factors of index greater than $D$ already have degree greater than $m$.
+Among global extrema choose one maximizing $e_{D+1}$.
+If its active support has $s>D$ distinct positive roots $x_1,\ldots,x_s$
+with multiplicities $m_i$, write
+\[
+ P(t)=R(t)Q(t),\quad
+ R(t)=\prod_i(t-x_i)^{m_i-1},\quad Q(t)=\prod_i(t-x_i).
+\]
+For either sign of sufficiently small $\varepsilon$, the polynomial
+\[
+ P_\varepsilon(t)=R(t)\{Q(t)+\varepsilon t^{s-D-1}\}
+\]
+still has all its roots positive and real: the simple roots of $Q$ move
+slightly, while the other roots remain fixed. It preserves $e_1,\ldots,e_D$
+and changes the remaining coefficients affinely. The objective is affine
+in $\varepsilon$, so at an extremum its slope must be zero. But
+$e_{D+1}$ changes nontrivially, contradicting the tie-break choice.
+\end{proof}
+This argument is a general symmetric-polynomial degree reduction; it is
+not presented as a new principle specific to occupancy. It is an instance
+of the degree and half-degree methods of Timofte and Riener
+\cite{Timofte,Riener}; a direct proof is supplied for this constraint set.
+
+\section{Verification and remaining gap}
+The companion script \texttt{verify\_fixed\_sample\_occupancy.py} uses exact
+rational arithmetic to compare subset and positive-recursion occupancy
+laws, verify the three-coordinate restriction, check the power-sum and
+curvature identities, and verify the repeated-middle residual. Its five
+ratio-monotonicity certificates use exact symbolic coefficients. All
+2,113 checks passed; no floating-point tolerances enter these certificates.
+The finite checks corroborate identities whose general proofs are given
+above. The finite $d=4,5$ coefficient arrays are themselves exact algebraic
+sign certificates, not numerical samples of a function.
+
+A fresh audit on 26 November 2026 independently checked 1,134 exact
+identities and signs, including both derivative certificates for each
+$d=1,\ldots,5$. A separate deterministic-seed search tested 200 populations
+of sizes three through seven against the finite candidate family, with
+18,480 tail/reward inequalities across both sampling models. The largest
+apparent violation was $2.8\times10^{-15}$, at floating-point roundoff
+scale. All 64 constrained optimization runs for the unresolved
+$(N,m,k)=(5,8,4)$ case were feasible within $10^{-9}$ and found no value
+exceeding the candidate maximum. These finite floating-point searches
+are not proofs. Source, parameters and complete logs accompany the draft.
+
+The complete minimum conjecture is resolved here. The general maximum
+conjecture is not. For $k=3$, \eqref{eq:R} isolates a concrete remaining
+monotonicity question for $d\ge6$. For higher thresholds, the scalar
+stationarity and positive-curvature structure still require proof.
+With the maximum results established in this note, the first outstanding
+sample-size/threshold pair is $m=8,k=4$; completion covers $N=4$, leaving
+$N\ge5$. There is no counterexample to that assertion in these calculations.
+
+The audited Poissonized theorem is compatible with, but does not imply,
+these fixed-sample statements: it controls a Poisson-weighted average of
+the fixed-$m$ tails, not its individual coefficients.
+
+\appendix
+\section{Explicit positive-coefficient certificates}\label{app:cert}
+The following arrays give the coefficient of $a^i b^j$, with row $i$ and
+column $j$. All entries are nonnegative, and the constant term is positive,
+so the polynomials are positive on the positive quadrant.
+For $d=4$, the first array is $W_4$ itself. For $d=5$, the second array is
+$W_5/49$. The definitions of $P_d,Q_d,W_d$ above uniquely specify the
+algebraic identities. They can also be verified by the recurrence
+$h_j(v_1,\ldots,v_q)=h_j(v_1,\ldots,v_{q-1})+v_qh_{j-1}(v_1,\ldots,v_q)$.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$i\backslash j$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+0 & 594 & 1498 & 1957 & 1603 & 717 & 273 & 54 \\
+1 & 1988 & 4186 & 4438 & 2228 & 756 & 168 & 0 \\
+2 & 2917 & 5005 & 3196 & 1050 & 192 & 0 & 0 \\
+3 & 2394 & 2496 & 966 & 144 & 0 & 0 & 0 \\
+4 & 933 & 609 & 78 & 0 & 0 & 0 & 0 \\
+5 & 252 & 72 & 0 & 0 & 0 & 0 & 0 \\
+6 & 36 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\par\medskip $d=4$: coefficients of $W_4$.
+\end{center}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+$i\backslash j$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\midrule
+0 & 37 & 110 & 177 & 192 & 151 & 82 & 38 & 12 & 2 \\
+1 & 152 & 384 & 532 & 488 & 280 & 128 & 44 & 8 & 0 \\
+2 & 286 & 624 & 730 & 470 & 209 & 70 & 14 & 0 & 0 \\
+3 & 316 & 584 & 476 & 218 & 64 & 12 & 0 & 0 & 0 \\
+4 & 227 & 298 & 168 & 42 & 5 & 0 & 0 & 0 & 0 \\
+5 & 100 & 96 & 28 & 0 & 0 & 0 & 0 & 0 & 0 \\
+6 & 34 & 20 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+7 & 8 & 2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+8 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\par\medskip $d=5$: coefficients of $W_5/49$.
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Timofte}
+V. Timofte, \emph{On the positivity of symmetric polynomial functions.
+Part I: General results}, Journal of Mathematical Analysis and Applications
+\textbf{284} (2003), 174--190. doi:10.1016/S0022-247X(03)00301-9.
+\bibitem{Riener}
+C. Riener, \emph{On the degree and half-degree principle for symmetric
+polynomials}, Journal of Pure and Applied Algebra \textbf{216} (2012),
+850--856. doi:10.1016/j.jpaa.2011.08.012. arXiv:1001.4464.
+\end{thebibliography}
+\end{document}

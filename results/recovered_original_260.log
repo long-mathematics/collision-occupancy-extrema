@@ -1,0 +1,5 @@
+PASS: 100 exponential-mean and three-coordinate curvature checks
+PASS: 100 stationary outer-splitting identities and signs
+PASS: 60 general-threshold stratum factorizations and residual signs
+Maximum scaled identity error: 1.7473305e-89
+All checks passed. Universal signs are established analytically in the companion proof.

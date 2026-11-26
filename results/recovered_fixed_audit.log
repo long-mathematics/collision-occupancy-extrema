@@ -1,0 +1,21 @@
+R_1: derivative numerator has 1 nonzero terms, all positive; constant=9
+R_2: derivative numerator has 6 nonzero terms, all positive; constant=44
+R_3: derivative numerator has 15 nonzero terms, all positive; constant=175
+R_4: derivative numerator has 28 nonzero terms, all positive; constant=594
+R_5: derivative numerator has 44 nonzero terms, all positive; constant=1813
+
+EXACT VERIFICATION SUMMARY
+rational feasible perturbations: 12
+Newton power-sum identities: 96
+product-curvature identities: 192
+exact occupancy laws: 495
+three-coordinate conditioning: 315
+exact concavity identity: 315
+exact curvature signs: 315
+affine regime: 161
+strict-curvature regime: 154
+third-tail stationary residual: 48
+exact ratio-monotonicity certificates: 5
+exact ratio symmetry: 5
+TOTAL: 2113
+All checks passed. Exact identities and coefficient certificates; no floating-point tolerances.

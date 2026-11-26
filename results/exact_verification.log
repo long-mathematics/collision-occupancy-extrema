@@ -1,0 +1,89 @@
+{
+  "checks": {
+    "power_sum_curvature": 16,
+    "exact_distribution": 66,
+    "conditioning_identity": 231,
+    "curvature_identity": 231,
+    "curvature_sign": 231,
+    "affine_range": 117,
+    "strict_range": 48,
+    "two_group_recurrence": 33,
+    "third_tail_certificate": 10,
+    "printed_certificate_tables_present": 1,
+    "printed_certificate_entry": 130,
+    "third_tail_formula": 20
+  },
+  "total_checks": 1134,
+  "certificate_summary": [
+    {
+      "d": 1,
+      "derivative": "a",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 9,
+      "coefficient_count": 1
+    },
+    {
+      "d": 1,
+      "derivative": "b",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 9,
+      "coefficient_count": 1
+    },
+    {
+      "d": 2,
+      "derivative": "a",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 8,
+      "coefficient_count": 6
+    },
+    {
+      "d": 2,
+      "derivative": "b",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 8,
+      "coefficient_count": 6
+    },
+    {
+      "d": 3,
+      "derivative": "a",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 25,
+      "coefficient_count": 15
+    },
+    {
+      "d": 3,
+      "derivative": "b",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 25,
+      "coefficient_count": 15
+    },
+    {
+      "d": 4,
+      "derivative": "a",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 36,
+      "coefficient_count": 28
+    },
+    {
+      "d": 4,
+      "derivative": "b",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 36,
+      "coefficient_count": 28
+    },
+    {
+      "d": 5,
+      "derivative": "a",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 49,
+      "coefficient_count": 44
+    },
+    {
+      "d": 5,
+      "derivative": "b",
+      "basis": "a^i (b-1)^j",
+      "minimum_coefficient": 49,
+      "coefficient_count": 44
+    }
+  ]
+}

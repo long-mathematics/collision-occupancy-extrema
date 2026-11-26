@@ -1,0 +1,37 @@
+PASS suite: symbolic
+PASS suite: identities
+PASS suite: stationary
+PASS suite: candidates
+   45  DP versus subset enumeration
+   45  actual conditional coefficient log-concavity
+   28  actual higher-tail stationary negative curvature
+   28  actual higher-tail stationary positive curvature
+   48  actual outer KKT residual
+   12  actual outer splitting positive curvature
+   12  actual outer triple negative curvature
+  693  candidate first moment
+  693  candidate second moment
+   28  constructed stationary population has positive support
+   45  direct full-tail Hessian
+   45  direct full-tail gradient
+  422  endpoint candidate collision
+  422  endpoint candidate normalization
+    1  exact Hermite curvature coefficient identity
+    1  exact four-coordinate polynomial identity
+    1  exact log-concavity convolution identity
+    1  flat zero-tail face exception
+   45  four-coordinate fixed-sum Hessian transfer
+  224  full objective KKT residual
+    5  mean largest-node monotonicity
+    5  mean smallest-node monotonicity
+    5  near-confluent or wide-gap mean
+   28  negative curvature via exact feasible circle
+   50  outer identity including b greater than one
+   12  outer stationary positive support
+   28  positive curvature via exact feasible circle
+  100  random feasible point inside candidate tail range
+   50  synthetic scalar stationarity
+   45  triple fixed-sum extension on feasible circle
+Total checks: 3167
+Maximum scaled discrepancy: 5.85054271011e-94
+All finite checks passed. Universal claims rest on the analytic manuscript.

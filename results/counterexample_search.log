@@ -1,0 +1,25 @@
+{
+  "seed": 20261126,
+  "sampled_populations": 200,
+  "inequality_checks": 18480,
+  "largest_proved_bound_violation_roundoff": 2.7755575615628914e-15,
+  "open_case": [
+    5,
+    8,
+    4
+  ],
+  "optimization_runs": 64,
+  "accepted_runs": 64,
+  "largest_open_case_excess": 0.0,
+  "largest_excess_population": {
+    "c": 0.205,
+    "p": [
+      0.26324555320336746,
+      0.18418861169915815,
+      0.18418861169915815,
+      0.18418861169915815,
+      0.18418861169915815
+    ]
+  },
+  "scope": "Floating-point non-exhaustive search. The general fixed-sample maximum remains open."
+}

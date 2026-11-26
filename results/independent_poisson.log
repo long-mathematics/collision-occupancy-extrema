@@ -1,0 +1,21 @@
+{
+  "precision_digits": 100,
+  "counts": {
+    "hyperbolic_identity": 4,
+    "endpoint_M_x": 4,
+    "endpoint_M_z": 4,
+    "R_u": 4,
+    "R_v": 4,
+    "stationary_positive": 28,
+    "stationarity": 64,
+    "circle_vs_lagrangian": 64,
+    "negative_triple_curvature": 28,
+    "positive_stratum_curvature": 28,
+    "outer_population_positive": 4,
+    "outer_negative_curvature": 4,
+    "outer_positive_curvature": 4
+  },
+  "total_checks": 244,
+  "maximum_relative_identity_error": "7.40343091137e-72",
+  "scope": "Independent finite tests, not formal verification or exhaustive proof."
+}

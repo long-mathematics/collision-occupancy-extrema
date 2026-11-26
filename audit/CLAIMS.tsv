@@ -1,0 +1,24 @@
+id	claim	dependencies	audit_action	status	limitation
+P0	Compactness and regular active-face constraints	Continuity; two moment gradients	Rechecked nonuniform regularity and singular uniform cases	Retained	Zeros handled through active faces
+P1	Exact feasible second variations	Sphere in first-moment hyperplane	Differentiated feasible circle and quadratic constraint	Retained	Use Lagrangian Hessian, not ordinary Hessian
+P2	Endpoint monotonicity of exponential ratio	Strict convexity of s*coth(s/2)	Rederived secant signs and explicit ratio	Retained	No middle-node derivative claimed
+P3	Negative triple curvature	P1; three-coordinate conditioning; Hermite interpolation	Rederived coefficient and factor 1/120	Retained	Three distinct positive rates; nontrivial threshold
+P4	At most three stationary levels	P2; Poisson-binomial log-concavity	Checked shared complementary law and response derivative	Retained	3<=k<n
+P5	Repeated outer level has positive splitting curvature	P1; P2; P4	Rederived frozen-coefficient divided-difference identity	Retained	Does not assume 1-b>=0
+P6	Repeated middle stratum has positive curvature	P2; binomial complement ratio	Rederived full chain rule and residual derivative	Retained	All equal middle-coordinate contributions included
+P7	Both Poissonized global extrema have two-level representatives	P0; P3-P6; completion and second-tail cases	Checked boundary, uniform, singleton and zero-tail cases	Retained	Not every minimizer must be two-level
+P8	Finite two-level candidate enumeration	Two linear/quadratic moment equations	Solved parameters and checked 1/r<=c<=1/h	Retained	Duplicate endpoints harmless; numerical implementation floating-point
+F1	Three-coordinate fixed-sample restriction	Conditioning on draws in triple and outside discovery count	Independent exact distribution comparisons	Retained	j=0 discrepancies are constants
+F2	Triple-product concavity	F1; formal power-sum generating function	Independent exact curvature and sign checks	Retained	Arbitrary signed rewards not covered
+F3	Every increasing-reward minimum has a two-level representative	F2; compactness; third-power-sum tie-break	Checked two-sided feasible root perturbations	Retained	Existence, not uniqueness or classification of all minimizers
+F4	Maximum reduction when m<=k+3	F2 affine range; tie-break	Checked coefficient support bounds and constant cases	Retained	Does not extend by concavity to general maxima
+F5	Second-discovery maximum, every m	Strict concavity of scalar marginal	Checked m=0,1,2 and regular m>=3 cases	Retained	Threshold k=2
+F6	Completion maximum, every m	Strict convexity of conditioned marginal	Checked positive coefficients and full-support maximum argument	Retained	Threshold k=N; impossible cases constant
+F7	Third-tail stationary points have <=3 levels	Frozen scalar polynomial; one positive sign change	Rederived H'' signs and Lagrangian splitting Hessian	Retained	m>=4; smaller cases already covered
+F8	Third-tail residual factorization	F7; complete homogeneous divided differences	Independent algebra and recovered exact checker replay	Retained	General derivative sign remains open
+F9	Third-tail maxima through m=8	F8; exact d=1..5 polynomial certificates	Regenerated both derivatives and checked 130 printed coefficients	Retained	No claim for d>=6
+F10	Increasing-reward stochastic-mixture consequence	F3; finite-dimensional separation	Checked closed upper convex hull and separating normal sign	Retained	Mixture may depend on population and sample size
+F11	General symmetric-polynomial degree fallback	Real-rooted coefficient perturbation	Checked moment preservation, positive-root stability and tie-break; added attribution	Retained	Classical degree/half-degree principle; not novelty claim
+O1	General fixed-sample maximum	Missing positive-curvature argument	64 local constrained optimizations of first open case	OPEN	First remaining (N,m,k)=(5,8,4)
+O2	Unknown-N or uncertain-c inference	Additional statistical theory needed	Scope review	NOT CLAIMED	Fixed known feasible set is not an inference theorem
+O3	Bibliographic priority	Specialist literature comparison	Focused primary-source search and added references	UNRESOLVED	Internal proof audit does not establish novelty
