@@ -63,3 +63,5 @@ The reference implementation uses floating-point arithmetic for candidate roots 
 ## Verification recorded for this revision
 
 All 260 original Poisson checks, 3,167 recovered Poisson audit checks, and 2,113 recovered fixed-sample exact checks passed on replay. Fresh checks cover the curvature identities, both derivative sign certificates for each degree through five, printed certificate entries, and 32 explicitly constructed three-level stationary populations. Fresh numerical searches tested 200 populations and 18,480 inequalities, with only roundoff-scale discrepancies, and found no counterexample in 64 optimizations of `(5,8,4)`. None of these finite searches closes the open maximum problem.
+
+[November exploratory code, original manuscript and audit history](research/2026-11/).
