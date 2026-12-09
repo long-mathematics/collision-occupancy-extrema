@@ -1,0 +1,459 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\title{Two-level extremizers for all Poissonized occupancy tails\newline at fixed collision probability}
+\author{}
+\date{November 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent exponential discovery clocks with rates $p_i$, we optimize
+$\Prb\{K(t)\ge k\}$ subject to fixed $\sum_i p_i$ and $\sum_i p_i^2$.
+Both global extrema admit distributions with at most two distinct positive
+rates, for every threshold $k$ and every number of available coordinates.
+The main new step is a four-coordinate argument: log-concavity of the
+conditional Poisson-binomial coefficients forces a fractional-linear
+response to be nondecreasing, whereas the exponential divided-difference
+mean increases with an extreme selected rate. This excludes four distinct
+stationary levels and supplies positive curvature at repeated outer levels.
+The remaining three-level pattern has singleton outer levels; an explicit
+one-dimensional residual is strictly decreasing on its moment curve and
+therefore gives positive constrained curvature at stationarity. A
+three-coordinate Hermite divided-difference argument supplies negative
+curvature, so all nontrivial three-level stationary points are strict saddles.
+The theorem concerns individual Poissonized occupancy tails, not arbitrary
+symmetric occupancy rewards or fixed-sample occupancy tails.
+\end{abstract}
+
+\section{Statement and conventions}
+Let $N\ge1$, $t>0$, $p_i\ge0$, and $\sum_i p_i=1$. Independently let
+$X_i(t)\sim\operatorname{Pois}(tp_i)$, and define
+\[
+ K(t)=\sum_{i=1}^N\mathbf1_{\{X_i(t)>0\}},\qquad
+ F_{k,t}(p)=\Prb_p\{K(t)\ge k\},
+\]
+\[
+ \cM_{N,c}=\left\{p\in[0,1]^N:\sum_i p_i=1,\quad\sum_i p_i^2=c\right\},
+ \qquad \frac1N\le c\le1.
+\]
+Zeros are allowed, as in a support-size-bound formulation. An active face
+holds the zero coordinates fixed and varies only the positive coordinates.
+A stationary point is regular unless all its active rates are equal.
+Constrained second variations always refer to the Lagrangian Hessian on
+$\{v:\sum_i v_i=\sum_i p_iv_i=0\}$.
+
+\begin{theorem}[All-tail two-level extremality]\label{thm:main}
+For every $N,t,c$ as above and every $1\le k\le N$, both the minimum and
+maximum of $F_{k,t}$ over $\cM_{N,c}$ are attained by vectors with at most
+two distinct positive coordinate values.
+More strongly, on an active face of size $n$ with $3\le k<n$:
+\begin{enumerate}
+\item Every regular constrained stationary point has at most three distinct
+positive levels.
+\item Every stationary point with exactly three levels has a strictly
+positive and a strictly negative constrained second variation.
+\end{enumerate}
+For $k=2$ and $k=n$, stationary points have at most two positive levels.
+\end{theorem}
+
+Throughout the proof use rates $r_i=tp_i$. The two constraints become
+\[
+ \sum_i r_i=T=t,\qquad \sum_i r_i^2=Q=t^2c.
+\]
+This invertible scaling does not alter signs of constrained variations.
+For a smooth scalar function $g$, write $g[x,y,z]$ for its second divided
+difference and use repeated arguments for confluent divided differences.
+
+\section{A three-rate mean and its endpoint monotonicity}
+For $x<y<z$ define
+\begin{equation}\label{eq:mean}
+ M(x,y,z)=\ee^{x+y+z}
+       \frac{(\ee^{-\cdot})[x,y,z]}{(\ee^{\cdot})[x,y,z]} >0.
+\end{equation}
+Both divided differences are positive by strict convexity.
+Put $u=z-y$, $v=y-x$, and
+\begin{equation}\label{eq:R}
+ f(s)=s\coth(s/2),\qquad
+ R(u,v)=\frac{f(v)-f(u)}{u+v}.
+\end{equation}
+The function $f$ extends evenly and smoothly through zero with $f(0)=2$.
+For $s>0$,
+\[
+ f''(s)=\operatorname{csch}^2(s/2)
+ \left(\frac{s}{2}\coth(s/2)-1\right)>0,
+ \qquad 0<f'(s)<1.
+\]
+For example, $f'>0$ follows from $\sinh s>s$, and $f'<1$ follows from
+$1-\ee^{-s}<s$. Interpreting $R$ as the secant slope of $f$ on $[-u,v]$,
+\begin{equation}\label{eq:Rsign}
+ -f'(u)<R<f'(v),\qquad -1<R<1,
+ \qquad R_u<0<R_v,
+\end{equation}
+since
+\[
+ R_u=\frac{-f'(u)-R}{u+v},\qquad
+ R_v=\frac{f'(v)-R}{u+v}.
+\]
+Direct substitution into the divided differences gives
+\begin{equation}\label{eq:Mhyperbolic}
+ M(x,y,z)=\ee^y\frac{1-R(u,v)}{1+R(u,v)}.
+\end{equation}
+For clarity, if
+\[
+ D_+=u\ee^{-v}-(u+v)+v\ee^u,
+ \qquad D_-=u\ee^v-(u+v)+v\ee^{-u},
+\]
+then $M/\ee^y=\ee^{u-v}D_-/D_+=(1-R)/(1+R)$.
+Consequently,
+\begin{equation}\label{eq:Mmonotone}
+ M_x=\frac{2\ee^yR_v}{(1+R)^2}>0,
+ \qquad
+ M_z=-\frac{2\ee^yR_u}{(1+R)^2}>0.
+\end{equation}
+Only endpoint monotonicity is needed; no assertion about $M_y$ is required.
+
+\section{Triple conditioning and negative curvature}
+Select three distinct active rates $x<y<z$, freeze the remaining rates,
+and let $L$ count discoveries outside the triple. Set
+$\pi_j=\Prb(L=j)$ and $s=x+y+z$.
+On the triple's fixed-sum plane, its one-discovery tail is constant, while
+\[
+ \Prb(K_3\ge2)=1-\ee^{-s}\left(\sum_{i=1}^3\ee^{r_i}-2\right),
+\]
+\[
+ \Prb(K_3=3)=1-\sum_{i=1}^3\ee^{-r_i}
+             +\ee^{-s}\sum_{i=1}^3\ee^{r_i}-\ee^{-s}.
+\]
+Thus the restricted full tail, up to an additive constant, is
+\begin{equation}\label{eq:triple-objective}
+ \sum_{i=1}^3\left(A\ee^{r_i}-B\ee^{-r_i}\right),
+ \qquad A=\ee^{-s}(\pi_{k-3}-\pi_{k-2}),\quad B=\pi_{k-3}>0.
+\end{equation}
+Here $B>0$ whenever $n\ge k\ge3$ because all active Bernoulli success
+probabilities are strictly between zero and one.
+At a constrained stationary point, the second divided difference of the
+marginal derivative must vanish. Hence
+\begin{equation}\label{eq:triple-stationary}
+ \boxed{M(x,y,z)=\frac{\pi_{k-2}}{\pi_{k-3}}-1.}
+\end{equation}
+In particular $A<0$. For $k=n$, the right side equals $-1$, so three
+positive stationary levels are impossible.
+
+\begin{lemma}[Negative direction]\label{lem:negative}
+If $n\ge k\ge3$ and a constrained stationary point has three distinct
+positive rates, its constrained Hessian has a strictly negative direction
+supported on three coordinates.
+\end{lemma}
+\begin{proof}
+With $A,B$ from \eqref{eq:triple-objective}, let
+\[
+ q(r)=A\ee^r+B\ee^{-r}-\lambda-\nu r,
+ \qquad q(x)=q(y)=q(z)=0.
+\]
+Then $q^{(5)}(r)=A\ee^r-B\ee^{-r}<0$. Set
+\[
+ v=(z-y,x-z,y-x),\qquad
+ \Delta=(y-x)(z-x)(z-y).
+\]
+The vector is tangent to both constraints. The confluent divided-difference
+formula, using $q(x)=q(y)=q(z)=0$, yields
+\[
+ \sum_{i=1}^3q'(r_i)v_i^2
+ =\Delta^2q[x,x,y,y,z,z]
+ =\frac{\Delta^2}{120}q^{(5)}(\xi)<0
+\]
+for some $\xi\in(x,z)$. Explicitly, the coefficient of $q'(x)$ in the
+confluent divided difference is $1/((x-y)^2(x-z)^2)$, and similarly for
+$y,z$, which verifies the first identity. The left side is the constrained
+second variation for the Lagrangian with quadratic multiplier $\nu/2$.
+Regularity realizes the tangent vector by a smooth feasible curve.
+\end{proof}
+
+\section{Log-concavity and the four-coordinate response}
+Select four active coordinates and let $L$ count discoveries outside them.
+Write $\pi_j=\Prb(L=j)$, extending the sequence by zeros outside its support.
+For $3\le k<n$, define
+\begin{equation}\label{eq:weights}
+ w_2=\pi_{k-2},\quad w_3=\pi_{k-3}>0,\quad w_4=\pi_{k-4},
+ \qquad a=\frac{w_2}{w_3},\quad b=\frac{w_4}{w_3}.
+\end{equation}
+The outside distribution is Poisson-binomial, so its coefficient sequence
+is log-concave. Therefore
+\begin{equation}\label{eq:ab}
+ a,b\ge0,\qquad ab\le1.
+\end{equation}
+An elementary self-contained proof of the needed log-concavity is given
+in Appendix~\ref{app:logconcavity}.
+
+If three of the selected rates are $x<y<z$ and the fourth is $w$, then
+conditioning on the fourth discovery gives
+\[
+ \pi^{(3)}_{k-2}=w_3\ee^{-w}(a+\ee^w-1),\qquad
+ \pi^{(3)}_{k-3}=w_3\ee^{-w}(1-b+b\ee^w).
+\]
+Thus \eqref{eq:triple-stationary} becomes
+\begin{equation}\label{eq:response}
+ M(x,y,z)=H(\ee^w),\qquad
+ H(q)=\frac{a+q-1}{1-b+bq}-1
+     =\frac{(1-b)q-(2-a-b)}{1-b+bq}.
+\end{equation}
+For $q>1$ the denominator is $1+b(q-1)>0$, and
+\begin{equation}\label{eq:Hprime}
+ \boxed{H'(q)=\frac{1-ab}{(1-b+bq)^2}\ge0.}
+\end{equation}
+
+\begin{lemma}[No four distinct stationary levels]\label{lem:four}
+For $3\le k<n$, a constrained stationary point has at most three distinct
+positive rates.
+\end{lemma}
+\begin{proof}
+If four selected rates are $x_1<x_2<x_3<x_4$, the same outside distribution
+and the same response $H$ apply to both triples. Stationarity gives
+\[
+ M(x_1,x_2,x_3)=H(\ee^{x_4}),\qquad
+ M(x_1,x_2,x_4)=H(\ee^{x_3}).
+\]
+Endpoint monotonicity of $M$ makes the first left side strictly smaller
+than the second. Monotonicity of $H$ makes the first right side at least
+as large as the second. This contradiction proves the lemma.
+\end{proof}
+
+\section{Repeated outer levels have positive splitting curvature}
+\begin{lemma}[Outer-level instability]\label{lem:outer}
+For $3\le k<n$, suppose a stationary point has three distinct positive
+levels $x<y<z$. If its smallest or largest level is repeated, its constrained
+Hessian has a strictly positive direction.
+\end{lemma}
+\begin{proof}
+Select $(x,y,z,d)$ where $d=x$ or $d=z$, and freeze all other rates. Use
+$a,b$ from \eqref{eq:weights} and put
+\[
+ \beta=1-b,\quad A_0=2-a-b,\quad
+ S=\ee^x+\ee^y+\ee^z+\ee^d,\quad P=\ee^{x+y+z+d}.
+\]
+On the four-coordinate fixed-sum plane, the conditional objective, after
+subtracting a constant and multiplying by the positive constant $P/w_3$,
+is represented by
+\[
+ G=A_0\sum_i\ee^{r_i}-\beta\sum_{i<j}\ee^{r_i+r_j}
+                  -bP\sum_i\ee^{-r_i}.
+\]
+Here $P$ is held fixed in this off-plane extension. At the stationary point
+let
+\[
+ h(r)=\beta\ee^{2r}+(A_0-\beta S)\ee^r+bP\ee^{-r}-\lambda-\nu r.
+\]
+The Lagrangian Hessian equals
+\[
+ \operatorname{diag}(h'(r_i))-\beta\mathbf e\mathbf e^{\mathsf T},
+ \qquad \mathbf e=(\ee^{r_i})_i.
+\]
+Consequently splitting the two equal coordinates gives curvature $2h'(d)$.
+
+It remains to determine this derivative. Write $E[x,y,z]=(\ee^{\cdot})[x,y,z]$.
+For variable nodes $(\xi_1,\xi_2,\xi_3)$, with the coefficients of $h$ held
+fixed, the identity
+\[
+ \frac{h[\xi_1,\xi_2,\xi_3]}{E[\xi_1,\xi_2,\xi_3]}
+ =\beta\left(\sum_i\ee^{\xi_i}+M(\xi_1,\xi_2,\xi_3)\right)
+  +(A_0-\beta S)+bP\ee^{-\sum_i\xi_i}M(\xi_1,\xi_2,\xi_3)
+\]
+follows from
+\[
+ (\ee^{2\cdot})[x,y,z]
+ =E[x,y,z]\left(\ee^x+\ee^y+\ee^z+M(x,y,z)\right).
+\]
+The latter identity follows by interpolating $q^2$ at $q=\ee^x,\ee^y,\ee^z$:
+$\ee^{x+y+z}\ee^{-r}=\ee^{2r}-(\ee^x+\ee^y+\ee^z)\ee^r+	ext{constant}$
+at the three nodes.
+
+At the stationary point $h(x)=h(y)=h(z)=0$ and $M=H(q)$, where $q=\ee^d$.
+Differentiate the preceding divided-difference identity with respect to
+the endpoint node $d$, holding $S,P,\lambda,\nu$ fixed. If $\{d',d''\}$
+are the other two distinct levels, it gives
+\begin{equation}\label{eq:splitformula}
+ \boxed{
+ \frac{h'(d)}{(d-d')(d-d'')}
+ =E[x,y,z](\beta+bq)\left(M_d+qH'(q)\right).
+ }
+\end{equation}
+For completeness, before simplification the last factor is
+$\beta q-bqM+(\beta+bq)M_d$; the identity
+$\beta-bM=(1-ab)/(\beta+bq)$ gives \eqref{eq:splitformula}.
+The right side is strictly positive by \eqref{eq:Mmonotone} and
+\eqref{eq:Hprime}; also $\beta+bq=1+b(q-1)>0$. For an outer level $d$,
+$(d-d')(d-d'')>0$. Thus $h'(d)>0$, proving the lemma.
+\end{proof}
+
+\section{The singleton-outer pattern at every threshold}
+By Lemmas~\ref{lem:four} and \ref{lem:outer}, a stationary local maximum
+with three levels could only have the pattern
+\[
+ (x,\underbrace{y,\ldots,y}_{m\text{ copies}},z),\qquad x<y<z,
+ \qquad m=n-2\ge2.
+\]
+We now exclude this pattern for every $3\le k<n$.
+Set $\ell=k-2$, $u=z-y$, $v=y-x$, $Y=\ee^y$, and
+\[
+ y=\frac{T+v-u}{m+2},\qquad
+ (m+1)(u^2+v^2)+2uv=(m+2)Q-T^2.
+\]
+Parameterize the moment curve by $u$, putting $B_0=u+(m+1)v$. Then
+\begin{equation}\label{eq:curve}
+ v'=-\frac{(m+1)u+v}{B_0}<0,
+ \qquad y'=-\frac{u+v}{B_0}<0,
+ \qquad x'=\frac{mu}{B_0},\quad z'=\frac{mv}{B_0}.
+\end{equation}
+With $R=R(u,v)$ from \eqref{eq:R}, define
+\begin{equation}\label{eq:J}
+ J=mR+m-2\ell-\frac{2\ell}{Y-1}.
+\end{equation}
+Equations \eqref{eq:Rsign} and \eqref{eq:curve} imply
+\begin{equation}\label{eq:Jprime}
+ \boxed{J'=m(R_u+R_vv')+\frac{2\ell Y'}{(Y-1)^2}<0.}
+\end{equation}
+
+Here is the exact derivative factorization, including its positive factor.
+Let
+\[
+ D_0=u\ee^{-v}-(u+v)+v\ee^u>0,
+ \qquad B=\Prb\{\operatorname{Bin}(m-1,1-\ee^{-y})=k-3\}>0.
+\]
+Then
+\begin{equation}\label{eq:general-factorization}
+ \boxed{
+ \frac{\dd F_{k,t}}{\dd u}=-C(u,v,y)J,
+ \qquad
+ C=\frac{mB\ee^{-(x+y+z)}YD_0(Y-1)}{\ell B_0(1+R)}>0.
+ }
+\end{equation}
+To verify it, select one coordinate from each distinct level. The outside
+count is binomial on the other $m-1$ middle coordinates, and
+\[
+ \frac{\pi_{k-2}}{\pi_{k-3}}=
+ \frac{m-\ell}{\ell}(Y-1).
+\]
+Along the curve, symmetry and \eqref{eq:curve} give
+\[
+ \frac{\dd F}{\dd u}
+ =\frac{m}{B_0}\left(u\partial_xF-(u+v)\partial_yF+v\partial_zF\right).
+\]
+Using the triple representation \eqref{eq:triple-objective}, the bracket is
+\[
+ B\ee^{-(x+y+z)}YD_0
+ \left(M(x,y,z)+1-\frac{m-\ell}{\ell}(Y-1)\right).
+\]
+Finally, \eqref{eq:Mhyperbolic} gives
+\[
+ M+1-\frac{m-\ell}{\ell}(Y-1)
+ =-\frac{Y-1}{\ell(1+R)}J,
+\]
+which proves \eqref{eq:general-factorization}.
+
+At stationarity $J=0$, and differentiating \eqref{eq:general-factorization}
+yields
+\[
+ \frac{\dd^2F_{k,t}}{\dd u^2}=-CJ'>0.
+\]
+This is a strictly positive constrained variation. Lemma~\ref{lem:negative}
+supplies a negative one. Thus this last three-level pattern is also a strict
+saddle.
+
+\section{Completion of the global argument}
+For $3\le k<n$, the previous sections exclude all three-or-more-level
+local maxima. Lemma~\ref{lem:negative} excludes all three-or-more-level
+local minima on an active face with $n\ge k$. For $k=n$, equation
+\eqref{eq:triple-stationary} excludes three levels. For $k=2$, on the
+fixed-sum plane
+\[
+ F_{2,t}=1-\ee^{-T}\left(\sum_i\ee^{r_i}-n+1\right),
+\]
+and the marginal equation is $-\ee^r=\lambda+\nu r$. Strict concavity
+allows at most two roots. For $k=1$, $F_{1,t}=1-\ee^{-t}$ is constant.
+
+The set $\cM_{N,c}$ is compact. A nonuniform point in the relative interior
+of its active face is regular because the gradients of the first and
+second power sums are independent. Thus all nonconstant-face extrema are
+covered by the preceding local arguments. If a global minimum has support
+size $r<k$, its value is zero; its moments can be reproduced on at most
+$r$ coordinates by one large rate and $r-1$ equal small rates, still giving
+value zero. The case $r=1$ is immediate. For $c<1$, the one-large/rest-equal
+vector on all $N$ coordinates is strictly positive, so the global maximum
+is positive for $k\le N$ and cannot have active support smaller than $k$.
+For $c=1$ all feasible vectors are singletons. Uniform active faces already
+have one level. These facts prove Theorem~\ref{thm:main}.
+
+\section{Exact finite candidate family}
+For each active support bound $1\le r\le N$ and $1\le h\le r-1$, put
+$\ell=r-h$. When $c\ge1/r$, define
+\[
+ a_{r,h}=\frac1r+\sqrt{\frac{\ell}{hr}\left(c-\frac1r\right)},
+ \qquad
+ b_{r,h}=\frac1r-\sqrt{\frac{h}{\ell r}\left(c-\frac1r\right)}.
+\]
+Keep only $b_{r,h}\ge0$ and use the vector
+\[
+ p^{(r,h)}=(a_{r,h}^{[h]},b_{r,h}^{[\ell]},0^{[N-r]}).
+\]
+Include uniform vectors when $c=1/r$, and the singleton when $c=1$.
+These are all feasible vectors with at most two positive levels, up to
+permutation and duplicate parametrizations. Consequently
+\[
+ \min_{p\in\cM_{N,c}}F_{k,t}(p)=\min_{p\in\mathcal C_{N,c}}F_{k,t}(p),
+ \qquad
+ \max_{p\in\cM_{N,c}}F_{k,t}(p)=\max_{p\in\mathcal C_{N,c}}F_{k,t}(p),
+\]
+where $\mathcal C_{N,c}$ denotes this finite family.
+At such a candidate,
+\[
+ K(t)\overset{d}=\operatorname{Bin}(h,1-\ee^{-ta_{r,h}})
+                  +\operatorname{Bin}(\ell,1-\ee^{-tb_{r,h}}),
+\]
+with independent binomial variables. Thus every sharp endpoint is an
+explicit finite comparison of two-binomial tails.
+
+\section{Scope and verification}
+This proves the full conjecture for individual Poissonized upper occupancy
+tails and fixed first and second power sums. It does not imply a universal
+two-level theorem for arbitrary symmetric occupancy objectives, nor does
+it establish the fixed-number-of-draws analogue. In particular, a weighted
+combination of tails can have conditional weights $w_2,w_3,w_4$ with
+$w_3^2<w_2w_4$, reversing \eqref{eq:Hprime}; the known multilevel weighted
+counterexample is therefore consistent with this theorem.
+The maximizing candidate may depend on $k,t,c$: the theorem does not assert
+that one vector simultaneously maximizes every tail.
+
+The accompanying script \texttt{verify\_all\_occupancy\_tails.py} checks the
+exponential-mean identity, negative triple curvature, the stationary
+outer-splitting identity, and the general-threshold moment-curve
+factorization at 90-decimal working precision. Finite numerical checks
+are algebraic corroboration, not a replacement for the proof. No claim
+of bibliographic novelty or independent external audit is made here.
+
+\appendix
+\section{An elementary log-concavity proof}\label{app:logconcavity}
+A nonnegative sequence with no internal zeros is log-concave when
+$a_j^2\ge a_{j-1}a_{j+1}$. If it is log-concave, so is its convolution
+with a two-term nonnegative sequence. Indeed, for
+$b_j=Aa_j+Ba_{j-1}$, with $A,B\ge0$,
+\begin{align*}
+ b_j^2-b_{j-1}b_{j+1}
+ &=A^2(a_j^2-a_{j-1}a_{j+1})
+   +B^2(a_{j-1}^2-a_{j-2}a_j)\\
+ &\quad+AB(a_ja_{j-1}-a_{j-2}a_{j+1})\ge0.
+\end{align*}
+The final term is nonnegative by the decreasing-ratio characterization
+of log-concavity (with endpoints handled by zero extension).
+Starting from the point mass at zero and successively convolving the
+Bernoulli laws proves log-concavity of every Poisson-binomial law used
+above.
+\end{document}
